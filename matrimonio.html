@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="it">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Giulia & Marco - Un Amore in Toscana</title>
+		<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
+		<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+		<link href="[https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap](https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap)" rel="stylesheet" />
+		<link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css)" />
+
+		<style>
+			/* --- Reset e Stili Generali --- */
+			:root {
+				--primary-color: #554433; /* Marrone scuro testo */
+				--accent-color: #f6f3ef; /* Crema di sfondo dei riquadri */
+				--title-color: #332211; /* Nero morbido titoli */
+				--divider-color: #e6e0d8; /* Linee divisorie */
+				--white: #ffffff;
+
+				--font-serif: "Playfair Display", serif;
+				--font-sans: "Source Sans 3", sans-serif;
+			}
+
+			body {
+				font-family: var(--font-sans);
+				margin: 0;
+				color: var(--primary-color);
+				background-color: var(--white);
+				line-height: 1.6;
+			}
+
+			h1,
+			h2,
+			h3,
+			h4 {
+				font-family: var(--font-serif);
+				font-weight: 500;
+				text-transform: uppercase;
+				letter-spacing: 0.1em;
+				color: var(--title-color);
+				margin: 0 0 1rem;
+			}
+
+			p {
+				margin-bottom: 1.5rem;
+			}
+			a {
+				text-decoration: none;
+				color: inherit;
+				transition: opacity 0.3s;
+			}
+			a:hover {
+				opacity: 0.7;
+			}
+			ul {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+			}
+
+			/* --- Struttura Generale --- */
+			.container {
+				max-width: 1000px; /* Larghezza desktop mostrata */
+				margin: 0 auto;
+				padding: 80px 40px;
+			}
+
+			section {
+				margin-bottom: 80px;
+				text-align: center;
+			}
+
+			.section-title {
+				position: relative;
+				margin-bottom: 60px;
+				padding: 2rem 0;
+			}
+
+			/* Divisore elegante sotto il titolo */
+			.section-title::after {
+				content: "";
+				display: block;
+				width: 80px;
+				height: 1px;
+				background-color: var(--divider-color);
+				margin: 15px auto 0;
+			}
+
+			/* --- Header --- */
+			header {
+				background-color: rgba(255, 255, 255, 0.9);
+				padding: 20px 50px;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				position: fixed;
+				width: calc(100% - 100px);
+				top: 0;
+				z-index: 1000;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+			}
+
+			.logo {
+				font-family: var(--font-serif);
+				font-size: 1.8rem;
+				color: var(--title-color);
+				border: 1px solid var(--divider-color);
+				padding: 5px 15px;
+			}
+
+			nav ul {
+				display: flex;
+				gap: 25px;
+			}
+
+			nav a {
+				text-transform: uppercase;
+				font-size: 0.85rem;
+				font-weight: 600;
+				letter-spacing: 0.05em;
+			}
+
+			/* --- Hero Section --- */
+			.hero {
+				/* USARE UNA VERA IMMAGINE QUI (Sfondo Vigneto) */
+				background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.3)), url("hero.jpg");
+				background-size: cover;
+				background-position: center;
+				color: var(--white);
+				min-height: 100vh; /* Altezza schermo intero */
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				text-align: center;
+				padding-top: 100px; /* Per l'header fisso */
+			}
+
+			.hero h1 {
+				font-size: 4.5rem;
+				margin-bottom: 0.5rem;
+				color: var(--white);
+			}
+
+			.hero p {
+				font-size: 1.3rem;
+				margin-bottom: 2.5rem;
+				letter-spacing: 0.05em;
+			}
+
+			.hero-buttons {
+				display: flex;
+				justify-content: center;
+				gap: 20px;
+			}
+
+			.btn {
+				padding: 12px 30px;
+				border-radius: 4px;
+				text-transform: uppercase;
+				font-size: 0.9rem;
+				font-weight: 600;
+				cursor: pointer;
+				transition: background 0.3s;
+			}
+
+			.btn-primary {
+				background-color: var(--primary-color);
+				color: var(--white);
+				border: 1px solid var(--primary-color);
+			}
+
+			.btn-primary:hover {
+				background-color: #443322;
+			}
+
+			.btn-secondary {
+				background-color: rgba(255, 255, 255, 0.8);
+				color: var(--primary-color);
+				border: 1px solid var(--divider-color);
+			}
+
+			/* --- Nostra Storia --- */
+			.grid-nostra-storia {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 50px;
+				align-items: center;
+				text-align: left;
+			}
+
+			.polaroid-gallery {
+				position: relative;
+				height: 350px; /* Spazio per le polaroid sovrapposte */
+			}
+
+			.polaroid {
+				background-color: var(--white);
+				padding: 12px;
+				box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+				position: absolute;
+				width: 200px;
+				transition: transform 0.3s;
+			}
+
+			.polaroid img {
+				width: 100%;
+				height: auto;
+				display: block;
+			}
+
+			/* Effetti di inclinazione */
+			.polaroid:nth-child(1) {
+				transform: rotate(-5deg);
+				left: 0;
+				top: 0;
+			}
+			.polaroid:nth-child(2) {
+				transform: rotate(3deg);
+				left: 180px;
+				top: -20px;
+				z-index: 1;
+			}
+			.polaroid:nth-child(3) {
+				transform: rotate(-2deg);
+				left: 30px;
+				top: 180px;
+			}
+			.polaroid:nth-child(4) {
+				transform: rotate(4deg);
+				left: 210px;
+				top: 160px;
+				z-index: 1;
+			}
+
+			/* --- Dettagli Evento --- */
+
+			#dettagli-evento {
+				margin-top: 100px;
+			}
+
+			.event-card {
+				background-color: white;
+				border: 1px solid var(--divider-color);
+				border-radius: 8px;
+				padding: 40px;
+				text-align: left;
+				margin-bottom: 40px;
+				box-shadow: 0 0 1px 0px rgba(141, 141, 141, 0.13);
+			}
+
+			.event-grid {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 30px;
+			}
+
+			.event-icon-map {
+				width: 100%;
+				height: 180px;
+				background-color: #e0e0e0; /* Segnaposto mappa */
+				margin: 20px 0;
+				border-radius: 4px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: #888;
+				border: 1px solid var(--divider-color);
+			}
+
+			.event-card img {
+				display: block;
+				margin: 0 auto 20px auto; /* Centra l'immagine orizzontalmente e lascia spazio sotto */
+				max-width: 100%; /* Impedisce all'immagine di uscire dalla card */
+				object-fit: cover; /* Mantiene le proporzioni corrette */
+				border-radius: 4px; /* Opzionale: dona un leggero smusso elegante */
+			}
+
+			.mappa-container {
+				text-align: center; /* Centra il contenuto del contenitore dell'abbazia */
+				width: 100%;
+			}
+
+			/* --- Lista Nozze --- */
+			.grid-lista-nozze {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 30px;
+				max-width: 700px;
+				margin: 0 auto;
+			}
+
+			.card-logo {
+				width: 200px;
+			}
+
+			.lista-card {
+				text-align: center;
+				border: 1px solid var(--divider-color);
+				padding: 40px;
+				border-radius: 8px;
+				background-color: var(--accent-color);
+			}
+
+			.lista-card i {
+				font-size: 3rem;
+				color: var(--primary-color);
+				margin-bottom: 20px;
+			}
+
+			.lista-card h3 {
+				font-size: 1.1rem;
+			}
+
+			.link-registry {
+				display: inline-block;
+				margin-top: 15px;
+				text-decoration: underline;
+				font-weight: 600;
+			}
+
+			/* --- RSVP --- */
+			.rsvp-form {
+				max-width: 600px;
+				margin: 0 auto;
+				text-align: left;
+				background-color: var(--accent-color);
+				padding: 40px;
+				border-radius: 8px;
+				border: 1px solid var(--divider-color);
+			}
+
+			.form-row {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 20px;
+				margin-bottom: 20px;
+			}
+
+			.form-group {
+				margin-bottom: 20px;
+			}
+
+			label {
+				display: block;
+				margin-bottom: 8px;
+				font-weight: 600;
+				font-size: 0.9rem;
+				text-transform: uppercase;
+			}
+
+			input,
+			select,
+			textarea {
+				width: 100%;
+				padding: 12px;
+				border: 1px solid var(--divider-color);
+				border-radius: 4px;
+				font-family: inherit;
+				box-sizing: border-box; /* Importante per il padding */
+			}
+
+			textarea {
+				resize: vertical;
+				height: 100px;
+			}
+
+			/* --- Footer --- */
+			footer {
+				background-color: var(--white);
+				border-top: 1px solid var(--divider-color);
+				padding: 40px 50px;
+				text-align: center;
+				font-size: 0.85rem;
+			}
+
+			.social-icons {
+				margin-bottom: 15px;
+			}
+			.social-icons a {
+				margin: 0 10px;
+				font-size: 1.3rem;
+			}
+
+			.padding {
+				padding: 0 50px;
+			}
+
+			#rsvp,
+			#dettagli-evento {
+				background-color: var(--accent-color);
+				/* Forziamo il full-width per lo sfondo colorato */
+				margin-left: calc(-50vw + 50%);
+				margin-right: calc(-50vw + 50%);
+				padding-left: calc(50vw - 50%);
+				padding-right: calc(50vw - 50%);
+			}
+
+			#rsvp p {
+				margin-top: -70px; /* Riduce lo spazio spostando il testo verso l'alto */
+				margin-bottom: 30px; /* Mantiene una buona distanza dal modulo sottostante */
+			}
+
+			footer {
+				background-color: var(--accent-color);
+			}
+
+			/* =========================================
+           STRUTTURA RESPONSIVE (MOBILE FIRST)
+           Replica i tre pannelli dell'immagine
+           ========================================= */
+
+			/* Nascondiamo l'header desktop sui dispositivi piccoli */
+			@media (max-width: 827px) {
+				header {
+					display: none;
+				}
+
+				.container_hero {
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					flex-direction: column;
+
+					padding: 0 50px;
+				}
+
+				.hero h1 {
+					font-size: 2.8rem;
+				}
+				.hero p {
+					font-size: 1.1rem;
+				}
+
+				.container {
+					padding: 50px 10px;
+				}
+				section {
+					margin-bottom: 60px;
+				}
+
+				/* Grid diventano colonne singole */
+				.grid-nostra-storia,
+				.event-grid,
+				.grid-lista-nozze,
+				.form-row {
+					grid-template-columns: 1fr;
+				}
+
+				/* Polaroid tornano dritte e in linea */
+				.polaroid-gallery {
+					display: flex;
+					flex-wrap: wrap;
+					justify-content: center;
+					gap: 15px;
+					height: auto;
+					position: static;
+					margin-bottom: 30px;
+				}
+
+				.polaroid:nth-child(n) {
+					position: static;
+					transform: none;
+					width: calc(50% - 15px); /* Due per riga su mobile grande */
+				}
+
+				#dettagli-evento {
+					padding: 0 5rem;
+				}
+
+				.event-card {
+					text-align: center;
+				}
+				.event-icon-map {
+					margin: 20px auto;
+					max-width: 300px;
+				}
+			}
+
+			/* Per schermi molto piccoli */
+			@media (max-width: 480px) {
+				.polaroid:nth-child(n) {
+					width: 100%;
+					max-width: 280px;
+				}
+
+				#dettagli-evento {
+					padding: 0 1rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<div class="logo">G&M</div>
+			<nav>
+				<ul>
+					<li><a href="#home">Home</a></li>
+					<li><a href="#nostra-storia">La Nostra Storia</a></li>
+					<li><a href="#dettagli-evento">Dettagli Evento</a></li>
+					<li><a href="#lista-nozze">Lista Nozze</a></li>
+					<li><a href="#rsvp">RSVP</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<div id="home" class="hero">
+			<div class="container_hero">
+				<h1>Giulia & Marco</h1>
+				<p>20 Settembre 2026 - Toscana, Italia</p>
+				<div class="hero-buttons">
+					<a href="#nostra-storia" class="btn btn-primary">Scopri di Più</a>
+					<a href="#rsvp" class="btn btn-secondary">Conferma Presenza</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="container">
+			<section id="nostra-storia">
+				<h2 class="section-title">La Nostra Storia</h2>
+				<div class="grid-nostra-storia">
+					<div class="polaroid-gallery">
+						<div class="polaroid"><img src="polaroid1.png" alt="Foto Polaroid G&M" /></div>
+						<div class="polaroid"><img src="polaroid2.jpg" alt="Foto Polaroid G&M" /></div>
+						<div class="polaroid"><img src="polaroid3.jpg" alt="Foto Polaroid G&M" /></div>
+						<div class="polaroid"><img src="polaroid4.jpg" alt="Foto Polaroid G&M" /></div>
+					</div>
+					<div>
+						<p class="padding">Il nostro viaggio insieme è iniziato quasi per caso, ma è tra le colline della Toscana che ha trovato il suo ritmo ideale. Tra passeggiate nei vigneti al tramonto, risate improvvisate nelle piazze storiche e la promessa silenziosa di non lasciarsi mai, abbiamo capito che stavamo costruendo qualcosa di unico. Ogni viaggio, ogni piccolo traguardo e ogni scatto rubato ci hanno portati fin qui, un passo alla volta, verso il giorno più importante.</p>
+						<p class="padding">Oggi, circondati dalla bellezza di questa terra che tanto amiamo e dalle persone per noi più speciali, siamo pronti a scrivere il capitolo più bello della nostra storia. Non vediamo l'ora di festeggiare, ballare e brindare insieme a tutti voi all'inizio di questa nuova, incredibile avventura.</p>
+					</div>
+				</div>
+			</section>
+
+			<section id="dettagli-evento">
+				<h2 class="section-title">Dettagli Evento</h2>
+				<div class="event-grid">
+					<div class="event-card">
+						<h3>La Cerimonia</h3>
+						<p>
+							<strong>Abbazia di San Galgano</strong>
+						</p>
+						<div class="mappa-container">
+							<img src="abbazia.jpg" alt="" style="height: 300px" />
+						</div>
+						<p>Venite a testimoniare la nostra unione in questa splendida cornice.</p>
+					</div>
+					<div class="event-card">
+						<h3>Il Ricevimento</h3>
+						<p>
+							<strong>Villa La Selva</strong>
+						</p>
+						<img src="villa.jpg" alt="" style="height: 300px" />
+						<p>Accomodatevi per un aperitivo e una cena nel cuore della Toscana.</p>
+					</div>
+				</div>
+			</section>
+
+			<section id="lista-nozze">
+				<h2 class="section-title">Lista Nozze</h2>
+				<p style="max-width: 600px; margin: 0 auto 30px">La vostra presenza è il regalo più grande. Se desiderate contribuire alla nostra nuova vita insieme o al nostro viaggio da sogno, ecco le opzioni:</p>
+				<div class="grid-lista-nozze">
+					<div class="lista-card">
+						<img src="logo-viaggio.jpg" alt="Logo Viaggio di Nozze" class="card-logo" />
+						<h3>Viaggio di Nozze</h3>
+						<p>Link o coordinate per il nostro fondo viaggio.</p>
+						<a href="#" class="link-registry">Vai alla Registry ›</a>
+					</div>
+					<div class="lista-card">
+						<img src="logo-regali.jpg" alt="Logo Lista Regali" class="card-logo" />
+						<h3>Lista Regali Classica</h3>
+						<p>Articoli selezionati per la nostra casa.</p>
+						<a href="#" class="link-registry">Vedi la Lista ›</a>
+					</div>
+				</div>
+			</section>
+
+			<section id="rsvp">
+				<h2 class="section-title">RSVP - Conferma Presenza</h2>
+				<p>Vi preghiamo gentilmente di confermare la vostra presenza entro il 1° Luglio 2026.</p>
+
+				<form id="rsvp-form" class="rsvp-form">
+					<div class="form-row">
+						<div class="form-group">
+							<label for="nome">Nome</label>
+							<input type="text" id="nome" name="nome" placeholder="Il tuo nome" />
+						</div>
+
+						<div class="form-group">
+							<label for="cognome">Cognome</label>
+							<input type="text" id="cognome" name="cognome" placeholder="Il tuo cognome" />
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label>Parteciperai?</label>
+						<select name="partecipazione">
+							<option value="si">Sì, con piacere!</option>
+							<option value="no">Purtroppo non potrò.</option>
+						</select>
+					</div>
+
+					<div class="form-group">
+						<label for="allergie">Allergie o Intolleranze alimentari</label>
+						<textarea id="allergie" name="allergie" placeholder="Segnala eventuali necessità alimentari"></textarea>
+					</div>
+
+					<div class="form-group">
+						<label for="note">Note</label>
+						<textarea id="note" name="note" placeholder="Scrivi eventuali messaggi o informazioni aggiuntive"></textarea>
+					</div>
+
+					<button type="submit" class="btn btn-primary" style="width: 100%">Invia Conferma</button>
+				</form>
+
+				<script>
+					document.getElementById("rsvp-form").addEventListener("submit", async function (e) {
+						e.preventDefault();
+
+						const dati = {
+							nome: document.getElementById("nome").value,
+							cognome: document.getElementById("cognome").value,
+							partecipazione: document.querySelector("select[name='partecipazione']").value,
+							allergie: document.getElementById("allergie").value,
+							note: document.getElementById("note").value,
+						};
+
+						try {
+							await fetch("https://script.google.com/macros/s/AKfycbzzulWDUkHLMuD20FQgUVnfXyUZYpJjigi_ytdKUmFYbr5QcNFKfvGmjN3NKFlfNsy6GQ/exec", {
+								method: "POST",
+								body: JSON.stringify(dati),
+							});
+
+							alert("Grazie! Conferma inviata ❤️");
+
+							document.getElementById("rsvp-form").reset();
+						} catch (error) {
+							alert("Errore nell'invio. Riprova.");
+						}
+					});
+				</script>
+			</section>
+		</div>
+
+		<footer>
+			<div class="social-icons">
+				<a href="#"><i class="fab fa-instagram"></i></a>
+				<a href="#"><i class="fab fa-facebook"></i></a>
+				<a href="#"><i class="fab fa-pinterest"></i></a>
+			</div>
+			<p>© 2026 Giulia & Marco - Creato con amore.</p>
+			<p style="opacity: 0.6; font-size: 0.8rem">Contattaci | Privacy</p>
+		</footer>
+	</body>
+</html>
